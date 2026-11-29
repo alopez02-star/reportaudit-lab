@@ -16,7 +16,6 @@ import os
 import re
 import sqlite3
 import subprocess
-from pathlib import Path
 
 import yaml
 
@@ -28,7 +27,7 @@ SMTP_PASSWORD = os.environ.get("REPORTAUDIT_SMTP_PASSWORD", "")
 RUTA_DB = os.path.join(os.path.dirname(__file__), "..", "reportes.db")
 
 # Lista blanca: solo nombres de archivo .html sencillos, sin rutas ni opciones.
-NOMBRE_HTML_VALIDO = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]*\.html$")
+NOMBRE_HTML_VALIDO = re.compile(r"^\w[\w.-]*\.html$", re.ASCII)
 
 
 def cargar_configuracion(ruta_config):
@@ -53,7 +52,9 @@ def buscar_reportes_cliente(nombre_cliente, ruta_db=RUTA_DB):
 
 def convertir_a_pdf(nombre_archivo):
     """Convierte un reporte HTML a PDF usando la utilidad del sistema."""
-    if not NOMBRE_HTML_VALIDO.match(Path(nombre_archivo).name):
+    # Se valida el nombre completo: sin rutas y sin empezar por "-" (no puede
+    # llegar a wkhtmltopdf como una opción).
+    if not NOMBRE_HTML_VALIDO.fullmatch(nombre_archivo):
         raise ValueError("Nombre de archivo no válido")
     salida = nombre_archivo + ".pdf"
     try:
