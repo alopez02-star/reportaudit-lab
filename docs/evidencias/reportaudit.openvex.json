@@ -1,0 +1,22 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/alopez02-star/reportaudit-lab/vex/2026-001",
+  "author": "Antonio López Ros <alopez02@alu.ucam.edu>",
+  "timestamp": "2026-11-29T17:45:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2024-34069"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/werkzeug@3.0.1"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The Werkzeug debugger is never enabled: app/servicio.py line 64 runs the app with debug=False, so the debugger endpoint that this vulnerability needs does not exist in ReportAudit. The package is still upgraded through the Dependabot PR."
+    }
+  ]
+}
